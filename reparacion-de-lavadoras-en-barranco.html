@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Mi Sitio con Tailwind</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Remix Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet" />
+
+    <!-- AOS Animations CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+        }
+
+        @keyframes soft-pulse {
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.02);
+            }
+
+            /* pulso aún más suave */
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .pulse-soft {
+            animation: soft-pulse 6s ease-in-out infinite;
+            /* duración mucho más lenta */
+        }
+
+        @keyframes slide-left {
+            from {
+                transform: translateX(100%);
+            }
+
+            to {
+                transform: translateX(0);
+            }
+        }
+
+        .animate-slide-left {
+            animation: slide-left 0.3s ease-out;
+        }
+
+        /* Fondo azul + forma circular */
+        .custom-arrow {
+            width: 40px !important;
+            height: 40px !important;
+            background-color: #1E56A0 !important;
+            /* azul */
+            border-radius: 9999px !important;
+            /* círculo */
+            display: flex !important;
+            justify-content: center !important;
+            align-items: center !important;
+        }
+
+        /* Icono interno de Swiper */
+        .custom-arrow::after {
+            font-size: 16px !important;
+            /* más pequeño */
+            color: white !important;
+            /* blanco */
+        }
+
+        /* Hover opcional */
+        .custom-arrow:hover {
+            background-color: #163E78 !important;
+            /* azul más oscuro */
+        }
+
+        .container {
+            max-width: 90% !important;
+            /* cambia este valor */
+        }
+
+        @media (min-width: 768px) {
+            .container {
+                max-width: 1200px !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- TOP BAR -->
+    <div class="w-full bg-gradient-to-r from-[#1E56A0] to-[#0C1F57] border-b border-white/40 py-2">
+        <div class="container mx-auto flex items-center justify-between text-sm text-white">
+            <!-- Phone -->
+            <span class="text-[18px] font-semibold"><span class="hidden lg:inline-block">Llámanos:</span> <i
+                    class="ri-phone-line"></i> 910 062 651</span>
+
+            <!-- Social icons -->
+            <div class="flex items-center gap-4 text-white text-lg">
+                <i class="ri-facebook-fill cursor-pointer hover:text-gray-300"></i>
+                <i class="ri-tiktok-line cursor-pointer hover:text-gray-300"></i>
+                <i class="ri-instagram-line cursor-pointer hover:text-gray-300"></i>
+                <i class="ri-whatsapp-line cursor-pointer hover:text-gray-300"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN HEADER -->
+    <header class="w-full bg-gradient-to-r from-[#1E56A0] to-[#0C1F57] py-4 shadow-sm">
+        <div class="container mx-auto flex items-center justify-between">
+
+            <!-- Logo -->
+            <a href="index.html">
+                <img src="https://solucionestecnicasfigueroa.com/wp-content/uploads/elementor/thumbs/LOGO-rbbzgi2zvq14oakjgkb0wjgn769kpczs59agsh0nda.png"
+                    alt="Logo" class="h-12">
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden lg:flex items-center gap-6 text-sm font-semibold text-white">
+                <a href="#" class="hover:text-gray-300">INICIO</a>
+                <span class="h-5 w-px bg-white/40"></span>
+
+                <a href="#servicios" class="hover:text-gray-300">SERVICIOS</a>
+                <span class="h-5 w-px bg-white/40"></span>
+
+                <a href="#nosotros" class="hover:text-gray-300">NOSOTROS</a>
+                <span class="h-5 w-px bg-white/40"></span>
+
+                <a href="#" class="hover:text-gray-300">CONTACTO</a>
+            </nav>
+
+            <!-- Right Buttons Desktop -->
+            <div class="hidden lg:flex items-center gap-4">
+                <a href="#"
+                    class="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-full hover:bg-blue-600 text-sm font-semibold flex items-center gap-1">
+                    Solicitar cotización
+                    <i class="ri-arrow-right-line"></i>
+                </a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button id="menuBtn" class="lg:hidden text-white text-3xl">
+                <i class="ri-menu-line"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- MOBILE MENU -->
+    <div id="mobileMenu" class="fixed inset-0 bg-black/60 backdrop-blur-sm hidden z-40">
+        <div class="absolute top-0 right-0 w-64 h-full bg-white p-6 shadow-lg flex flex-col gap-4 animate-slide-left">
+
+            <!-- Close Button -->
+            <button id="closeMenu" class="text-2xl self-end mb-4">
+                <i class="ri-close-line"></i>
+            </button>
+
+            <a href="#" class="text-gray-800 text-lg font-semibold">INICIO</a>
+            <a href="#servicios" class="text-gray-800 text-lg font-semibold">SERVICIOS</a>
+            <a href="#nosotros" class="text-gray-800 text-lg font-semibold">NOSOTROS</a>
+            <a href="#" class="text-gray-800 text-lg font-semibold">CONTACTO</a>
+
+            <a href="#"
+                class="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded hover:bg-blue-600 text-sm font-semibold flex items-center gap-1 mt-4">
+                Solicitar cotización
+                <i class="ri-arrow-right-line"></i>
+            </a>
+        </div>
+    </div>
+
+    <section class="relative w-full lg:h-[550px] bg-cover bg-center py-10 lg:py-0 overflow-hidden"
+        style="background-image: url('https://solucionestecnicasfigueroa.com/wp-content/uploads/2025/09/STF_reparacion_de_electrodomesticos_en_Lima.png');">
+
+        <!-- Overlay azul -->
+        <div class="absolute inset-0 bg-[#1E56A0]/70"></div>
+
+        <div class="container mx-auto h-full flex flex-col lg:flex-row items-center relative z-10">
+
+            <!-- TEXTOS -->
+            <div class="max-w-xl text-white" data-aos="fade-right">
+                <h1 class="text-4xl md:text-5xl font-extrabold leading-tight">
+                    Reparación de lavadoras en Barranco
+                </h1>
+
+                <!-- Línea debajo del título -->
+                <div class="w-28 h-1 bg-white mt-4 mb-6"></div>
+
+                <p class="text-lg md:text-lg text-gray-200 mb-8 leading-relaxed">
+                    ¿Tu lavadora presenta problemas o dejó de funcionar? En Soluciones Técnicas Figueroa (STF) ofrecemos
+                    un servicio especializado de reparación de lavadoras en Barranco. Nuestros técnicos certificados
+                    solucionan cualquier falla rápidamente y con garantía extendida.
+                </p>
+
+                <p class="text-lg md:text-lg text-gray-200 mb-8 leading-relaxed">
+                    ¡Contáctanos hoy y disfruta de un servicio profesional y eficiente en tu hogar!
+                </p>
+
+                <!-- BOTÓN -->
+                <a href="#"
+                    class="bg-red-600 hover:bg-red-700 text-white px-6 py-3 rounded-full font-semibold text-sm inline-block shadow-lg transition-all duration-300">
+                    OBTENER COTIZACIÓN
+                    <i class="ri-arrow-right-line"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 overflow-hidden">
+        <div class="container mx-auto grid md:grid-cols-2 gap-12 items-center">
+
+            <!-- TEXT CONTENT -->
+            <div data-aos="fade-left">
+
+                <!-- SUBTITLE -->
+                <div class="flex items-center gap-3 mb-3">
+                    <div class="w-10 h-[2px] bg-blue-600"></div>
+                    <span class="uppercase text-blue-600 font-semibold text-sm tracking-wide">
+                        Soluciones Técnicas Figueroa
+                    </span>
+                </div>
+
+                <!-- TITLE -->
+                <h2 class="text-4xl font-extrabold leading-tight mb-4">
+                    Problemas frecuentes en lavadoras que reparamos
+                </h2>
+
+                <!-- DESCRIPTION -->
+                <ul class="list-circle">
+                    <li class="mb-2">
+                        <i class="ri-check-double-fill text-red-500 text-xl"></i>
+                        <b>La lavadora no enciende:</b> Reparación de problemas eléctricos, temporizadores y placas de
+                        control.
+                    </li>
+
+                    <li class="mb-2">
+                        <i class="ri-check-double-fill text-red-500 text-xl"></i>
+                        <b>La lavadora no centrífuga:</b> Diagnóstico y solución de fallas en motor, tambor o correas.
+                    </li>
+
+                    <li class="mb-2">
+                        <i class="ri-check-double-fill text-red-500 text-xl"></i>
+                        <b>Fugas de agua:</b> Revisión y ajuste de mangueras, juntas y conexiones defectuosas.
+                    </li>
+
+                    <li class="mb-2">
+                        <i class="ri-check-double-fill text-red-500 text-xl"></i>
+                        <b>La lavadora hace ruidos o vibra demasiado:</b> Ajuste de rodamientos, balanceo y piezas
+                        desgastadas.
+                    </li>
+
+                    <li class="mb-2">
+                        <i class="ri-check-double-fill text-red-500 text-xl"></i>
+                        <b>El agua no drena correctamente:</b> Limpieza y reparación de bombas y conductos de desagüe
+                        obstruidos.
+                    </li>
+                </ul>
+
+            </div>
+
+            <!-- IMAGE + BADGE -->
+            <div class="relative" data-aos="fade-right">
+                <img src="https://applicare.oxaart.com/wp-content/uploads/joyful-young-man-fixing-fridge-in-kitchen.jpg"
+                    alt="Técnico" class="rounded-lg shadow-lg">
+            </div>
+
+        </div>
+    </section>
+
+    <section class="py-16 overflow-hidden">
+        <div class="container mx-auto grid md:grid-cols-2 gap-12 items-center">
+
+            <!-- IMAGE + BADGE -->
+            <div class="relative" data-aos="fade-right">
+                <img src="https://themes.webdevia.com/appliance/wp-content/uploads/2016/11/dish-474x450.jpg"
+                    alt="Técnico" class="rounded-lg shadow-lg">
+            </div>
+
+            <!-- TEXT CONTENT -->
+            <div data-aos="fade-left">
+
+                <!-- SUBTITLE -->
+                <div class="flex items-center gap-3 mb-3">
+                    <div class="w-10 h-[2px] bg-blue-600"></div>
+                    <span class="uppercase text-blue-600 font-semibold text-sm tracking-wide">
+                        Soluciones Técnicas Figueroa
+                    </span>
+                </div>
+
+                <!-- TITLE -->
+                <h2 class="text-4xl font-extrabold leading-tight mb-4">
+                    Nuestro proceso de reparación
+                </h2>
+
+                <!-- DESCRIPTION -->
+                <ul class="list-circle">
+                    <li class="mb-2">
+                        <span class="text-red-500 text-xl">1-</span>
+                        <b>Diagnóstico Completo</b> Identificamos la causa exacta del problema para ofrecer una solución
+                        precisa.
+                    </li>
+
+                    <li class="mb-2">
+                        <span class="text-red-500 text-xl">2-</span>
+                        <b>Reparación con Repuestos Originales:</b> Garantizamos la calidad y durabilidad del equipo con
+                        piezas certificadas.
+                    </li>
+
+                    <li class="mb-2">
+                        <span class="text-red-500 text-xl">3-</span>
+                        <b>Limpieza y Ajuste de Componentes:</b> Eliminamos obstrucciones y optimizamos el rendimiento
+                        interno de la lavadora.
+                    </li>
+
+                    <li class="mb-2">
+                        <span class="text-red-500 text-xl">4-</span>
+                        <b>Pruebas Finales:</b> Verificamos el correcto funcionamiento antes de la entrega.
+                    </li>
+                </ul>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="w-full py-10 bg-gradient-to-r from-[#1E56A0] to-[#0C1F57] text-white">
+        <div class="container mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-8">
+
+            <!-- LEFT SIDE -->
+            <div class="flex items-center gap-5">
+
+                <!-- ICON -->
+                <div class="text-5xl text-yellow-400">
+                    <i class="ri-stethoscope-line"></i>
+                </div>
+
+                <!-- TEXT -->
+                <div>
+                    <h2 class="text-2xl md:text-3xl font-extrabold">
+                        ¿Quieres solicitar un Diagnóstico?
+                    </h2>
+                    <p class="text-gray-200 mt-2 text-sm md:text-base">
+                        Obtén diagnóstico gratuito al solicitar tu servicio desde nuestra web.
+                    </p>
+                </div>
+
+            </div>
+
+            <!-- RIGHT SIDE -->
+            <div class="flex items-center gap-5">
+
+                <!-- CIRCLE ICON -->
+                <div class="relative w-16 h-16 rounded-full border border-yellow-400 flex items-center justify-center">
+                    <i class="ri-phone-line text-2xl text-yellow-400"></i>
+
+                    <!-- Dotted ring -->
+                    <div class="absolute inset-0 rounded-full border-[2px] border-dashed border-yellow-400 opacity-50">
+                    </div>
+                </div>
+
+                <!-- PHONE INFO -->
+                <div>
+                    <h3 class="text-2xl md:text-3xl font-extrabold leading-tight">
+                        910 062 651
+                    </h3>
+                    <p class="text-gray-200 mt-1 text-sm md:text-base">
+                        Lunes – Sábado : 9:30 am – 6:00 pm
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <section class="py-16 overflow-hidden">
+        <div class="container mx-auto grid md:grid-cols-2 gap-12 items-center">
+
+            <!-- TEXT CONTENT -->
+            <div data-aos="fade-left">
+
+                <!-- SUBTITLE -->
+                <div class="flex items-center gap-3 mb-3">
+                    <div class="w-10 h-[2px] bg-blue-600"></div>
+                    <span class="uppercase text-blue-600 font-semibold text-sm tracking-wide">
+                        Soluciones Técnicas Figueroa
+                    </span>
+                </div>
+
+                <!-- TITLE -->
+                <h2 class="text-4xl font-extrabold leading-tight mb-4">
+                    Beneficios de elegir STF para reparación de lavadoras
+                </h2>
+
+                <!-- DESCRIPTION -->
+                <ul class="list-circle">
+                    <li class="mb-2">
+                        <i class="ri-check-double-fill text-red-500 text-xl"></i>
+                        <b>Técnicos Certificados:</b> Con más de 10 años de experiencia, garantizamos un servicio
+                        profesional.
+                    </li>
+
+                    <li class="mb-2">
+                        <i class="ri-check-double-fill text-red-500 text-xl"></i>
+                        <b>Servicio a Domicilio en Barranco:</b> Nos desplazamos a cualquier punto de Barranco para
+                        mayor comodidad.
+                    </li>
+
+                    <li class="mb-2">
+                        <i class="ri-check-double-fill text-red-500 text-xl"></i>
+                        <b>Soporte para Todas las Marcas y Modelos:</b> Instalamos lavadoras LG, Samsung, Whirlpool,
+                        Bosch y muchas más.
+                    </li>
+
+                    <li class="mb-2">
+                        <i class="ri-check-double-fill text-red-500 text-xl"></i>
+                        <b>Garantía Extendida:</b> Todas nuestras instalaciones incluyen garantía.
+                    </li>
+                </ul>
+
+            </div>
+
+            <!-- IMAGE + BADGE -->
+            <div class="relative" data-aos="fade-right">
+                <img src="https://applicare.oxaart.com/wp-content/uploads/joyful-young-man-fixing-fridge-in-kitchen.jpg"
+                    alt="Técnico" class="rounded-lg shadow-lg">
+            </div>
+
+        </div>
+    </section>
+
+    <section class="py-16 overflow-hidden">
+        <div class="container mx-auto grid md:grid-cols-2 gap-12 items-center">
+
+            <!-- IMAGE + BADGE -->
+            <div class="relative" data-aos="fade-right">
+                <img src="https://themes.webdevia.com/appliance/wp-content/uploads/2016/11/dish-474x450.jpg"
+                    alt="Técnico" class="rounded-lg shadow-lg">
+            </div>
+
+            <!-- TEXT CONTENT -->
+            <div data-aos="fade-left">
+
+                <!-- SUBTITLE -->
+                <div class="flex items-center gap-3 mb-3">
+                    <div class="w-10 h-[2px] bg-blue-600"></div>
+                    <span class="uppercase text-blue-600 font-semibold text-sm tracking-wide">
+                        Soluciones Técnicas Figueroa
+                    </span>
+                </div>
+
+                <!-- TITLE -->
+                <h2 class="text-4xl font-extrabold leading-tight mb-4">
+                    Reparamos lavadoras en Barranco
+                </h2>
+
+                <!-- DESCRIPTION -->
+                <p class="text-gray-600 leading-relaxed mb-2">
+                    ¿Tu lavadora necesita reparación? ¡No esperes más! Contáctanos para recibir el mejor servicio de
+                    reparación de lavadoras en Barranco.
+                </p>
+
+                <p class="text-gray-600 leading-relaxed mb-2">
+                    Llámanos o envíanos un mensaje por WhatsApp y agenda tu cita con Soluciones Técnicas Figueroa.
+                    ¡Resultados rápidos y garantizados!
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section class="container mx-auto relative w-full min-h-[600px] bg-sky-500 overflow-hidden mt-16">
+
+        <!-- IMAGEN DERECHA (SOLO EN DESKTOP) -->
+        <div class="hidden lg:block lg:absolute w-full lg:w-[50%] h-full flex justify-end items-center right-0"
+            data-aos="fade-left" data-aos-duration="1000">
+            <img src="./about.png" alt="Técnico sonriente con electrodomésticos"
+                class="max-w-[80%] mx-auto lg:absolute bottom-0 right-10 pulse-soft">
+        </div>
+
+        <!-- BLOQUE AZUL -->
+        <div id="nosotros"
+            class="lg:w-[60%] relative lg:clip-path-polygon h-full bg-[#002b49] text-white py-16 px-6 sm:px-12 lg:py-24 lg:pr-32 shadow-2xl"
+            data-aos="fade-right" data-aos-duration="1100">
+
+            <div class="max-w-[600px] mx-auto">
+
+                <!-- ETIQUETA -->
+                <p class="text-sm font-bold text-cyan-400 uppercase tracking-widest mb-2" data-aos="zoom-in"
+                    data-aos-delay="100">
+                    — POR QUÉ ELEGIRNOS
+                </p>
+
+                <!-- TÍTULO -->
+                <h2 class="text-4xl sm:text-5xl font-extrabold mb-6 leading-tight" data-aos="zoom-in"
+                    data-aos-delay="200">
+                    Nuestras Ventajas
+                </h2>
+
+                <!-- IMAGEN MÓVIL -->
+                <img src="./about.png" alt="Técnico sonriente" class="max-w-[85%] mx-auto my-10 lg:hidden"
+                    data-aos="zoom-in-up" data-aos-duration="900">
+
+                <!-- PÁRRAFOS -->
+                <p class="text-gray-300 text-base leading-relaxed mb-2" data-aos="fade-up" data-aos-delay="200">
+                    Siempre que busque un servicio técnico de electrodomésticos a domicilio en Lima – Perú, puede
+                    confiar en nosotros.
+                </p>
+
+                <p class="text-gray-300 text-base leading-relaxed mb-10" data-aos="fade-up" data-aos-delay="300">
+                    Le daremos un servicio de calidad sin salir de la comodidad de su hogar. Nuestros técnicos cuentan
+                    con la pericia necesaria para solucionar cualquier problema. Somos especialistas en reparar todas
+                    las marcas existentes en el mercado.
+                </p>
+
+                <!-- LISTA DE ÍCONOS -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-y-10 gap-x-8 border-t border-blue-800/50 pt-10">
+
+                    <!-- ITEM 1 -->
+                    <div class="flex items-start space-x-4" data-aos="fade-up" data-aos-delay="0">
+                        <div class="flex-shrink-0">
+                            <svg class="w-10 h-10 text-cyan-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                    d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-lg leading-snug">Trabajo a Tiempo</h4>
+                            <p class="text-sm text-gray-400 mt-1">Realizamos todo el trabajo puntualmente.</p>
+                        </div>
+                    </div>
+
+                    <!-- ITEM 2 -->
+                    <div class="flex items-start space-x-4" data-aos="fade-down" data-aos-delay="100">
+                        <div class="flex-shrink-0">
+                            <svg class="w-10 h-10 text-cyan-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                    d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                <circle cx="12" cy="12" r="10" stroke-width="1.5"></circle>
+                            </svg>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-lg leading-snug">Garantía de Repuestos</h4>
+                            <p class="text-sm text-gray-400 mt-1">Aseguramos piezas originales.</p>
+                        </div>
+                    </div>
+
+                    <!-- ITEM 3 -->
+                    <div class="flex items-start space-x-4" data-aos="fade-right" data-aos-delay="200">
+                        <div class="flex-shrink-0">
+                            <i class="ri-calendar-check-line text-[40px] text-cyan-400"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-lg leading-snug">Reserva Fácil</h4>
+                            <p class="text-sm text-gray-400 mt-1">Agenda vía web o WhatsApp en minutos.</p>
+                        </div>
+                    </div>
+
+                    <!-- ITEM 4 -->
+                    <div class="flex items-start space-x-4" data-aos="fade-left" data-aos-delay="300">
+                        <div class="flex-shrink-0">
+                            <svg class="w-10 h-10 text-cyan-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                    d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-lg leading-snug">Experiencia</h4>
+                            <p class="text-sm text-gray-400 mt-1">Más de 18 años de experiencia.</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="faq" class="w-full bg-[#F5F7FB] py-16 overflow-hidden">
+        <div class="container mx-auto px-4 max-w-5xl grid gap-10 lg:grid-cols-[1.1fr,2fr] items-start">
+
+            <!-- COLUMNA IZQUIERDA: TÍTULO / INTRO -->
+            <div data-aos="fade-right">
+                <div class="flex items-center gap-3 mb-3">
+                    <div class="w-10 h-[2px] bg-blue-600"></div>
+                    <span class="uppercase text-blue-600 font-semibold text-sm tracking-wide">
+                        Preguntas frecuentes
+                    </span>
+                </div>
+                <h2 class="text-4xl font-extrabold leading-tight mb-4">
+                    Resolvemos tus dudas sobre el servicio técnico
+                </h2>
+                <p class="text-gray-600 leading-relaxed mb-2">
+                    Aquí encontrarás respuestas rápidas a las consultas más comunes sobre nuestras reparaciones de
+                    lavadoras en
+                    Lima – Perú. Si aún tienes preguntas, puedes escribirnos por WhatsApp y te ayudamos encantados.
+                </p>
+            </div>
+
+            <!-- COLUMNA DERECHA: ACORDEÓN -->
+            <div class="space-y-3" data-aos="fade-left">
+
+                <!-- ITEM 1 -->
+                <details
+                    class="group bg-white border border-gray-200 rounded-xl px-5 py-4 shadow-sm hover:shadow-md transition-shadow duration-300">
+                    <summary class="flex items-center justify-between cursor-pointer list-none gap-3">
+                        <span class="font-semibold text-[#1F5FBF] text-sm md:text-base">
+                            ¿Por qué mi lavadora no centrifuga?
+                        </span>
+
+                        <span
+                            class="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full border border-[#1F5FBF] text-[#1F5FBF] text-lg transition-transform duration-300 group-open:rotate-180">
+                            <i class="ri-add-line group-open:hidden"></i>
+                            <i class="ri-subtract-line hidden group-open:inline"></i>
+                        </span>
+                    </summary>
+
+                    <p class="mt-3 text-sm text-gray-700 leading-relaxed">
+                        Esto puede deberse a problemas en el motor, tambor o correas. Llámanos para un diagnóstico
+                        preciso.
+                    </p>
+                </details>
+
+                <!-- ITEM 2 -->
+                <details
+                    class="group bg-white border border-gray-200 rounded-xl px-5 py-4 shadow-sm hover:shadow-md transition-shadow duration-300">
+                    <summary class="flex items-center justify-between cursor-pointer list-none gap-3">
+                        <span class="font-semibold text-[#1F5FBF] text-sm md:text-base">
+                            ¿Reparan todas las marcas de lavadoras?
+                        </span>
+
+                        <span
+                            class="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full border border-[#1F5FBF] text-[#1F5FBF] text-lg transition-transform duration-300 group-open:rotate-180">
+                            <i class="ri-add-line group-open:hidden"></i>
+                            <i class="ri-subtract-line hidden group-open:inline"></i>
+                        </span>
+                    </summary>
+
+                    <p class="mt-3 text-sm text-gray-700 leading-relaxed">
+                        Sí, trabajamos con <span class="font-semibold">todas las marcas y modelos</span> disponibles en
+                        el mercado.
+                    </p>
+                </details>
+
+                <!-- ITEM 3 -->
+                <details
+                    class="group bg-white border border-gray-200 rounded-xl px-5 py-4 shadow-sm hover:shadow-md transition-shadow duration-300">
+                    <summary class="flex items-center justify-between cursor-pointer list-none gap-3">
+                        <span class="font-semibold text-[#1F5FBF] text-sm md:text-base">
+                            ¿Cuánto tiempo demora la reparación?
+                        </span>
+
+                        <span
+                            class="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full border border-[#1F5FBF] text-[#1F5FBF] text-lg transition-transform duration-300 group-open:rotate-180">
+                            <i class="ri-add-line group-open:hidden"></i>
+                            <i class="ri-subtract-line hidden group-open:inline"></i>
+                        </span>
+                    </summary>
+
+                    <p class="mt-3 text-sm text-gray-700 leading-relaxed">
+                        La mayoría de las reparaciones se completan en el mismo día, dependiendo de la falla.
+                    </p>
+                </details>
+
+                <!-- ITEM 4 -->
+                <details
+                    class="group bg-white border border-gray-200 rounded-xl px-5 py-4 shadow-sm hover:shadow-md transition-shadow duration-300">
+                    <summary class="flex items-center justify-between cursor-pointer list-none gap-3">
+                        <span class="font-semibold text-[#1F5FBF] text-sm md:text-base">
+                            ¿Incluye garantía en las reparaciones?
+                        </span>
+
+                        <span
+                            class="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full border border-[#1F5FBF] text-[#1F5FBF] text-lg transition-transform duration-300 group-open:rotate-180">
+                            <i class="ri-add-line group-open:hidden"></i>
+                            <i class="ri-subtract-line hidden group-open:inline"></i>
+                        </span>
+                    </summary>
+
+                    <p class="mt-3 text-sm text-gray-700 leading-relaxed">
+                        ¡Sí! Todas nuestras reparaciones cuentan con <span class="font-semibold">garantía</span>.
+                    </p>
+                </details>
+
+                <!-- ITEM 5 -->
+                <details
+                    class="group bg-white border border-gray-200 rounded-xl px-5 py-4 shadow-sm hover:shadow-md transition-shadow duration-300">
+                    <summary class="flex items-center justify-between cursor-pointer list-none gap-3">
+                        <span class="font-semibold text-[#1F5FBF] text-sm md:text-base">
+                            ¿Ofrecen servicio a domicilio en Barranco?
+                        </span>
+
+                        <span
+                            class="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full border border-[#1F5FBF] text-[#1F5FBF] text-lg transition-transform duration-300 group-open:rotate-180">
+                            <i class="ri-add-line group-open:hidden"></i>
+                            <i class="ri-subtract-line hidden group-open:inline"></i>
+                        </span>
+                    </summary>
+
+                    <p class="mt-3 text-sm text-gray-700 leading-relaxed">
+                        Sí, nuestro equipo técnico se desplaza a cualquier punto de
+                        <span class="font-semibold"> Barranco</span>.
+                    </p>
+                </details>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="w-full py-20 bg-white overflow-hidden">
+        <div class="container mx-auto px-4">
+
+            <!-- ETIQUETA -->
+            <p class="text-sm font-bold text-cyan-400 uppercase tracking-widest mb-2" data-aos="zoom-in"
+                data-aos-delay="100">
+                — POR QUÉ ELEGIRNOS
+            </p>
+
+            <!-- TITLE -->
+            <h2 class="text-3xl md:text-4xl font-extrabold text-[#062336] mb-4" data-aos="zoom-in-up"
+                data-aos-duration="900">
+                Reparación y Servicio <br> Técnico de electrodomésticos en Lima - Perú
+            </h2>
+
+            <!-- SUBTITLE -->
+            <p class="text-gray-600 max-w-2xl mb-2" data-aos="fade-in" data-aos-duration="900">
+                Un servicio que se ajuste a sus necesidades, pero puede usted estar tranquilo porque somos una empresa
+                que cuenta con la experiencia necesaria para poder brindarle el mejor servicio en reparación de
+                electrodomésticos.
+            </p>
+
+            <p class="text-gray-600 max-w-2xl mb-10" data-aos="fade-in" data-aos-delay="100" data-aos-duration="900">
+                Póngase en contacto con nosotros si necesita un servicio de reparación de electrodomésticos en Lima de
+                calidad y con garantía.
+            </p>
+
+            <!-- MASONRY GALLERY -->
+            <div class="columns-1 sm:columns-2 lg:columns-4 gap-4 space-y-4">
+
+                <div class="overflow-hidden rounded-lg shadow hover:shadow-xl transition-all duration-300"
+                    data-aos="zoom-in">
+                    <img src="https://demo.awaikenthemes.com/coolify/wp-content/uploads/2025/05/about-us-image.jpg"
+                        class="w-full hover:scale-105 transition-transform duration-500" />
+                </div>
+
+                <div class="overflow-hidden rounded-lg shadow hover:shadow-xl transition-all duration-300"
+                    data-aos="fade-up">
+                    <img src="https://applicare.oxaart.com/wp-content/uploads/joyful-young-man-fixing-fridge-in-kitchen.jpg"
+                        class="w-full hover:scale-105 transition-transform duration-500" />
+                </div>
+
+                <div class="overflow-hidden rounded-lg shadow hover:shadow-xl transition-all duration-300"
+                    data-aos="fade-right">
+                    <img src="https://applicare.oxaart.com/wp-content/uploads/working-man-plumber-repairs-a-washing-machine-768x511.jpg"
+                        class="w-full hover:scale-105 transition-transform duration-500" />
+                </div>
+
+                <div class="overflow-hidden rounded-lg shadow hover:shadow-xl transition-all duration-300"
+                    data-aos="fade-left">
+                    <img src="https://applicare.oxaart.com/wp-content/uploads/joyful-young-man-fixing-fridge-in-kitchen-768x512.jpg"
+                        class="w-full hover:scale-105 transition-transform duration-500" />
+                </div>
+
+                <div class="overflow-hidden rounded-lg shadow hover:shadow-xl transition-all duration-300"
+                    data-aos="fade-down">
+                    <img src="https://demo.awaikenthemes.com/coolify/wp-content/uploads/2025/05/hero-benefit-2.jpg"
+                        class="w-full hover:scale-105 transition-transform duration-500" />
+                </div>
+
+                <div class="overflow-hidden rounded-lg shadow hover:shadow-xl transition-all duration-300"
+                    data-aos="zoom-in-up">
+                    <img src="https://demo.awaikenthemes.com/coolify/wp-content/uploads/2025/05/gallery-8.jpg"
+                        class="w-full hover:scale-105 transition-transform duration-500" />
+                </div>
+
+                <div class="overflow-hidden rounded-lg shadow hover:shadow-xl transition-all duration-300"
+                    data-aos="zoom-in-down">
+                    <img src="https://demo.awaikenthemes.com/coolify/wp-content/uploads/2025/05/gallery-7.jpg"
+                        class="w-full hover:scale-105 transition-transform duration-500" />
+                </div>
+
+                <div class="overflow-hidden rounded-lg shadow hover:shadow-xl transition-all duration-300"
+                    data-aos="flip-left">
+                    <img src="https://demo.awaikenthemes.com/coolify/wp-content/uploads/2025/05/gallery-9.jpg"
+                        class="w-full hover:scale-105 transition-transform duration-500" />
+                </div>
+
+                <div class="overflow-hidden rounded-lg shadow hover:shadow-xl transition-all duration-300"
+                    data-aos="flip-right">
+                    <img src="https://applicare.oxaart.com/wp-content/uploads/joyful-young-man-fixing-fridge-in-kitchen-768x512.jpg"
+                        class="w-full hover:scale-105 transition-transform duration-500" />
+                </div>
+
+                <div class="overflow-hidden rounded-lg shadow hover:shadow-xl transition-all duration-300"
+                    data-aos="fade-up-right">
+                    <img src="https://demo.awaikenthemes.com/coolify/wp-content/uploads/2025/05/hero-benefit-2.jpg"
+                        class="w-full hover:scale-105 transition-transform duration-500" />
+                </div>
+
+                <div class="overflow-hidden rounded-lg shadow hover:shadow-xl transition-all duration-300"
+                    data-aos="fade-up-left">
+                    <img src="https://demo.awaikenthemes.com/coolify/wp-content/uploads/2025/05/gallery-8.jpg"
+                        class="w-full hover:scale-105 transition-transform duration-500" />
+                </div>
+
+                <div class="overflow-hidden rounded-lg shadow hover:shadow-xl transition-all duration-300"
+                    data-aos="fade-zoom-in">
+                    <img src="https://demo.awaikenthemes.com/coolify/wp-content/uploads/2025/05/gallery-9.jpg"
+                        class="w-full hover:scale-105 transition-transform duration-500" />
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <footer class="bg-[#062336] text-white py-16">
+        <div class="container mx-auto px-4 grid grid-cols-1 md:grid-cols-3 gap-12">
+
+            <!-- COLUMNA 1: Nuestra empresa -->
+            <div>
+                <h3 class="text-xl font-bold mb-3">Nuestra empresa</h3>
+                <div class="w-12 h-1 bg-cyan-400 mb-4"></div>
+
+                <p class="text-gray-300 text-sm leading-relaxed mb-4">
+                    Soluciones Técnicas Figueroa es una empresa con 10 años de experiencia en
+                    reparación, mantenimiento y servicio técnico de electrodomésticos.
+                </p>
+
+                <p class="text-gray-300 text-sm leading-relaxed mb-4">
+                    Nuestra visión es brindar el mejor servicio técnico a domicilio en todo Lima.
+                    Gracias a la confianza de nuestros clientes, seguimos creciendo cada día.
+                </p>
+
+                <p class="text-gray-300 text-sm leading-relaxed mb-6">
+                    No somos servicio oficial de ninguna marca, pero contamos con técnicos capacitados
+                    para solucionar cualquier problema en tus electrodomésticos.
+                </p>
+
+                <div class="space-y-3 text-sm text-gray-300">
+                    <a href="#" class="flex items-center gap-2 hover:text-cyan-400">
+                        <i class="ri-file-list-3-line"></i> Términos y Condiciones
+                    </a>
+                    <a href="#" class="flex items-center gap-2 hover:text-cyan-400">
+                        <i class="ri-map-pin-line"></i> Mapa del Sitio
+                    </a>
+                </div>
+
+                <!-- Libro de reclamaciones -->
+                <img src="https://solucionestecnicasfigueroa.com/wp-content/uploads/elementor/thumbs/libro-de-reclamanciones-1-ra8qo6shpe3gpo0hyww41youfea0n32o62t2ns41lw.png"
+                    class="w-40 mt-8 opacity-90 hover:opacity-100 transition" />
+            </div>
+
+            <!-- COLUMNA 2: Servicio técnico -->
+            <div>
+                <h3 class="text-xl font-bold mb-3">Servicio técnico a domicilio en Lima</h3>
+                <div class="w-12 h-1 bg-cyan-400 mb-4"></div>
+
+                <p class="text-gray-300 text-sm leading-relaxed mb-4">
+                    Ofrecemos servicio técnico profesional en una amplia gama de distritos para estar
+                    siempre cerca de ti.
+                </p>
+
+                <p class="text-gray-300 text-sm leading-relaxed">
+                    Atendemos: Ate, Barranco, Bellavista, Breña, Callao, Chorrillos, Comas, El Agustino,
+                    Independencia, Jesús María, La Molina, La Perla, La Punta, La Victoria, Lima Centro,
+                    Los Olivos, Magdalena, Miraflores, Pueblo Libre, Rímac, San Borja, San Isidro,
+                    San Juan de Miraflores, San Juan de Lurigancho, San Luis, San Martín de Porres,
+                    San Miguel, Santa Anita, Santiago de Surco, Surquillo, Villa El Salvador y
+                    Villa María del Triunfo.
+                </p>
+
+                <!-- Métodos de pago -->
+                <h3 class="text-xl font-bold mt-10 mb-3">Métodos de pago</h3>
+                <div class="w-12 h-1 bg-cyan-400 mb-4"></div>
+
+                <div class="flex gap-4 items-center mt-4">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/0/04/Visa.svg" class="w-12" />
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/b/b7/MasterCard_Logo.svg" class="w-12" />
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/8/89/Yape_Logo.png" class="w-12" />
+                </div>
+            </div>
+
+            <!-- COLUMNA 3: Contacto + Redes -->
+            <div>
+                <h3 class="text-xl font-bold mb-3">Contáctanos</h3>
+                <div class="w-12 h-1 bg-cyan-400 mb-4"></div>
+
+                <ul class="text-gray-300 text-sm space-y-4">
+                    <li class="flex items-center gap-2">
+                        <i class="ri-phone-fill text-cyan-400"></i>
+                        910 062 651
+                    </li>
+
+                    <li class="flex items-center gap-2">
+                        <i class="ri-phone-fill text-cyan-400"></i>
+                        910 062 651
+                    </li>
+
+                    <li class="flex items-center gap-2">
+                        <i class="ri-time-line text-cyan-400"></i>
+                        Atención al cliente: Lun a Dom 7am – 10pm
+                    </li>
+
+                    <li class="flex items-center gap-2">
+                        <i class="ri-tools-line text-cyan-400"></i>
+                        Servicio Técnico: Lun a Vie 7am – 7pm
+                    </li>
+                </ul>
+
+                <!-- Redes sociales -->
+                <h3 class="text-xl font-bold mt-10 mb-3">Síguenos</h3>
+                <div class="w-12 h-1 bg-cyan-400 mb-4"></div>
+
+                <div class="flex items-center gap-4 text-2xl">
+                    <a href="#" class="hover:text-cyan-400"><i class="ri-facebook-fill"></i></a>
+                    <a href="#" class="hover:text-cyan-400"><i class="ri-tiktok-fill"></i></a>
+                    <a href="#" class="hover:text-cyan-400"><i class="ri-instagram-line"></i></a>
+                    <a href="#" class="hover:text-cyan-400"><i class="ri-youtube-fill"></i></a>
+                </div>
+            </div>
+
+        </div>
+    </footer>
+
+    <!-- BOTÓN FLOTANTE WHATSAPP -->
+    <a href="https://wa.me/51910062651" target="_blank"
+        class="fixed bottom-5 right-5 z-50 max-w-[220px] rounded-full overflow-hidden hover:scale-95 transition-transform duration-300">
+
+        <!-- Aquí colocas tu imagen personalizada -->
+        <img src="https://solucionestecnicasfigueroa.com/wp-content/uploads/2025/09/wsp.png" alt="WhatsApp"
+            class="w-full h-full object-cover">
+    </a>
+
+
+
+    <style>
+        @media (min-width: 1024px) {
+            .lg\:clip-path-polygon {
+                clip-path: polygon(0 0, 100% 0, 85% 100%, 0% 100%);
+            }
+        }
+    </style>
+
+
+
+    <!-- MOBILE MENU SCRIPT -->
+    <script>
+        const menuBtn = document.getElementById("menuBtn");
+        const mobileMenu = document.getElementById("mobileMenu");
+        const closeMenu = document.getElementById("closeMenu");
+
+        menuBtn.onclick = () => mobileMenu.classList.remove("hidden");
+        closeMenu.onclick = () => mobileMenu.classList.add("hidden");
+        mobileMenu.onclick = (e) => {
+            if (e.target === mobileMenu) mobileMenu.classList.add("hidden");
+        };
+    </script>
+
+
+
+
+    <!-- AOS JS -->
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+
+    <script>
+        AOS.init({
+            duration: 800, // velocidad de animación
+            once: true     // animar solo una vez
+        });
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+    <script>
+        var swiper = new Swiper(".mySwiper", {
+            loop: true,
+            slidesPerView: 5,
+            spaceBetween: 30,
+            autoplay: {
+                delay: 2500,
+                disableOnInteraction: false,
+            },
+
+            navigation: {
+                nextEl: ".swiper-button-next",
+                prevEl: ".swiper-button-prev",
+            },
+
+            // Ajuste responsivo
+            breakpoints: {
+                320: { slidesPerView: 2, spaceBetween: 20 },
+                480: { slidesPerView: 3, spaceBetween: 25 },
+                768: { slidesPerView: 4, spaceBetween: 40 },
+                1024: { slidesPerView: 5, spaceBetween: 50 },
+            },
+        });
+    </script>
+
+
+
+</body>
+
+</html>
